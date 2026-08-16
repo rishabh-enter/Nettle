@@ -2,8 +2,6 @@
 
 A Netflix clone I built to practice frontend work without leaning on a framework — no React, no build tools, just HTML/CSS/JS, Redux for state, Firebase for auth, and live data from TMDB. I also threw in Gemini for AI recommendations because I wanted to see if I could make the "recommended for you" row actually mean something instead of just showing random popular titles.
 
-It's not affiliated with Netflix obviously, just inspired by the look and feel. No actual movies are hosted or streamed — clicking play gives you the official trailer from YouTube (via TMDB), not the full film.
-
 ## Table of Contents
 
 - [What it does](#what-it-does)
