@@ -1,0 +1,13 @@
+# Environment & Configuration files (contains API keys)
+config.js
+.env
+.env.local
+
+# Dependencies
+node_modules/
+
+# OS metadata & IDE files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

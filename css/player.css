@@ -1,0 +1,353 @@
+/* Nettle Video Player & Watch Page Styling */
+
+.watch-page {
+  background: #000;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Minimal Watch Navigation Bar */
+.watch-navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 var(--s8);
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.9) 0%, transparent 100%);
+  z-index: 50;
+  transition: opacity 0.3s ease;
+}
+
+.watch-navbar.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.watch-navbar__logo {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  color: var(--red);
+  letter-spacing: 2px;
+}
+
+.watch-navbar__title {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.btn-back-home {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+  font-weight: 500;
+  padding: 8px 12px;
+  border-radius: var(--r-sm);
+  transition: all var(--t-fast);
+}
+
+.btn-back-home:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* Video Player Display Container */
+.player-container {
+  position: relative;
+  width: 100%;
+  background: #000;
+  flex: 1;
+}
+
+.player-wrapper {
+  position: relative;
+  width: 100%;
+  padding-top: 56.25%;
+  /* 16:9 Aspect Ratio */
+  overflow: hidden;
+}
+
+.player-wrapper iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+/* Fallback Player View (When no video available) */
+.player-fallback {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s4);
+  background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+}
+
+.player-fallback__thumb {
+  width: 280px;
+  border-radius: var(--r-md);
+  box-shadow: var(--shadow-xl);
+}
+
+.player-fallback h2 {
+  font-size: 1.4rem;
+  text-align: center;
+}
+
+.player-fallback p {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+/* Custom Overlay Controls */
+.player-controls {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: var(--s6) var(--s6) var(--s4);
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.85) 0%, transparent 100%);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s3);
+  transition: opacity 0.3s ease;
+}
+
+.player-controls.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.player-progress {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.progress-bar-track {
+  flex: 1;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.25);
+  border-radius: 2px;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background: var(--red);
+  border-radius: 2px;
+  transition: width 0.1s ease;
+}
+
+.progress-bar-track:hover {
+  height: 6px;
+}
+
+.progress-bar-track:hover .progress-bar-fill {
+  background: #fff;
+}
+
+.player-controls-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.player-controls-left,
+.player-controls-right {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+}
+
+.ctrl-btn {
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 1.3rem;
+  cursor: pointer;
+  padding: 6px;
+  border-radius: var(--r-sm);
+  transition: all var(--t-fast);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ctrl-btn:hover {
+  color: rgba(255, 255, 255, 0.7);
+  transform: scale(1.1);
+}
+
+.ctrl-btn-play-main {
+  font-size: 1.8rem;
+}
+
+.volume-container {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.volume-slider {
+  width: 0;
+  opacity: 0;
+  height: 4px;
+  accent-color: #fff;
+  cursor: pointer;
+  transition: width 0.25s ease, opacity 0.25s ease;
+}
+
+.volume-container:hover .volume-slider {
+  width: 70px;
+  opacity: 1;
+}
+
+.player-title-display {
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.speed-selector {
+  background: rgba(0, 0, 0, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: #fff;
+  font-size: 0.8rem;
+  padding: 4px 8px;
+  border-radius: var(--r-sm);
+  cursor: pointer;
+  font-family: var(--font-body);
+}
+
+.speed-selector option {
+  background: #000;
+}
+
+/* Related Recommendations Section */
+.more-like-this {
+  padding: var(--s10) var(--page-px) var(--s20);
+  background: var(--bg-base);
+}
+
+.more-like-this h2 {
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin-bottom: var(--s2);
+}
+
+.more-like-this__subtitle {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  margin-bottom: var(--s6);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.more-like-this__subtitle span {
+  color: var(--green);
+  font-weight: 600;
+}
+
+.more-like-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: var(--s4);
+}
+
+.more-like-card {
+  background: var(--bg-surface);
+  border-radius: var(--r-md);
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform var(--t-normal), box-shadow var(--t-normal);
+  border: 1px solid transparent;
+}
+
+.more-like-card:hover {
+  transform: translateY(-4px) scale(1.02);
+  box-shadow: var(--shadow-lg);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+.more-like-card__thumb {
+  aspect-ratio: 16/9;
+  overflow: hidden;
+  background: var(--bg-card);
+}
+
+.more-like-card__thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--t-slow);
+}
+
+.more-like-card:hover .more-like-card__thumb img {
+  transform: scale(1.06);
+}
+
+.more-like-card__body {
+  padding: var(--s3) var(--s3);
+}
+
+.more-like-card__title {
+  font-size: 0.9rem;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.more-like-card__meta {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-bottom: var(--s1);
+}
+
+.more-like-card__desc {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.more-like-card__reason {
+  margin-top: var(--s2);
+  font-size: 0.7rem;
+  color: var(--green);
+  font-weight: 600;
+  font-style: italic;
+}
+
+/* Responsive Styles */
+@media (max-width: 768px) {
+  .watch-navbar {
+    padding: 0 var(--s4);
+  }
+
+  .more-like-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

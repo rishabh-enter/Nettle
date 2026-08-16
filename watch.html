@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Watch on Nettle">
+  <title>Watch — Nettle</title>
+
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎬</text></svg>">
+
+  <!-- CSS Stylesheets -->
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/player.css">
+</head>
+
+<body class="watch-page">
+
+  <!-- Page Loader -->
+  <div id="page-loader">
+    <div class="loader-logo">NETTLE</div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container"></div>
+
+  <!-- Minimal Player Navbar -->
+  <nav class="watch-navbar" id="watchNavbar" aria-label="Watch navigation">
+    <a href="browse.html" class="watch-navbar__logo" aria-label="Nettle">NETTLE</a>
+    <span class="watch-navbar__title" id="watchNavTitle">Loading…</span>
+    <button class="btn-back-home" id="btnBackHome" aria-label="Back to browse">
+      ← Back to Browse
+    </button>
+  </nav>
+
+  <!-- Player Main Container -->
+  <main>
+    <div class="player-container">
+      <div class="player-wrapper" id="playerWrapper">
+        <div class="player-fallback">
+          <div class="spinner" style="margin-bottom:20px"></div>
+          <p style="color:#b3b3b3">Loading player…</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Related Suggestions -->
+    <section class="more-like-this" id="moreLikeSection" style="display:none" aria-labelledby="moreLikeTitle">
+      <h2 id="moreLikeTitle">More Like This</h2>
+      <p class="more-like-this__subtitle" id="moreLikeSubtitle">
+        <span>AI-powered</span> suggestions
+      </p>
+
+      <div class="more-like-grid" id="moreLikeGrid">
+        <div class="skeleton" style="height:200px;border-radius:8px"></div>
+        <div class="skeleton" style="height:200px;border-radius:8px"></div>
+        <div class="skeleton" style="height:200px;border-radius:8px"></div>
+        <div class="skeleton" style="height:200px;border-radius:8px"></div>
+      </div>
+    </section>
+
+    <!-- Bottom Controls & Navigation Strip -->
+    <div style="
+      padding: 20px 4%;
+      background: var(--bg-base);
+      border-top: 1px solid rgba(255,255,255,0.08);
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    ">
+      <h3 id="playerTitle" style="font-size:1.3rem;font-weight:700"></h3>
+      <div style="margin-left:auto;display:flex;gap:12px">
+        <button class="btn btn-ghost btn-sm" onclick="window.location.href='browse.html'">Browse More</button>
+        <button class="btn btn-secondary btn-sm" onclick="window.history.back()">← Back</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- Third-party Dependencies & App Scripts -->
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+  <script src="https://unpkg.com/redux@4.2.1/dist/redux.min.js"></script>
+
+  <script src="config.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/actions.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/firebase.js"></script>
+  <script src="js/tmdb.js"></script>
+  <script src="js/gemini.js"></script>
+  <script src="js/player.js"></script>
+</body>
+
+</html>
